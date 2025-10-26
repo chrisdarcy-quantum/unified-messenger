@@ -1,0 +1,145 @@
+{
+  "name": "unified-desktop-messaging",
+  "version": "1.0.0",
+  "description": "Unified messaging platform for WhatsApp, Gmail, Outlook, Instagram, and Teams",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "NODE_ENV=development electron .",
+    "build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "rimraf dist",
+    "lint": "eslint *.js",
+    "format": "prettier --write *.js *.html *.css",
+    "dev": "cross-env NODE_ENV=development electron .",
+    "build:win": "electron-builder --win",
+    "build:win32": "electron-builder --win --ia32",
+    "build:win64": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable",
+    "dist": "electron-builder --publish=never",
+    "pack": "electron-builder --dir",
+    "rebuild": "npm run clean && npm run build",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "messaging",
+    "email",
+    "whatsapp",
+    "outlook",
+    "gmail",
+    "teams",
+    "instagram",
+    "unified",
+    "desktop"
+  ],
+  "author": "Unified Desktop Messaging Team",
+  "license": "MIT",
+  "homepage": "https://github.com/unified-desktop-messaging/app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unified-messenger/unified-messenger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/unified-messenger/unified-messenger/issues"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.5",
+    "cross-env": "^7.0.3"
+  },
+  "build": {
+    "appId": "com.unifieddesktop.messaging",
+    "productName": "Unified Desktop Messaging",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "copyright": "Copyright © 2025 Unified Desktop Messaging",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+      "!**/test-*",
+      "!**/*test*",
+      "!**/package-for-windows.js",
+      "!**/convert-icon.ps1",
+      "!**/package-app.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icons/app-icon.ico",
+      "publisherName": "Unified Desktop Messaging",
+      "requestedExecutionLevel": "asInvoker",
+      "verifyUpdateCodeSignature": false,
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "sign": null,
+      "signAndEditExecutable": false,
+      "signDlls": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "menuCategory": "Communication",
+      "shortcutName": "Unified Desktop Messaging",
+      "displayLanguageSelector": false,
+      "installerLanguages": [
+        "en_US"
+      ],
+      "language": "1033",
+      "uninstallDisplayName": "Unified Desktop Messaging",
+      "license": "license.txt",
+      "installerIcon": "icons/app-icon.ico",
+      "uninstallerIcon": "icons/app-icon.ico",
+      "installerHeaderIcon": "icons/app-icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "guid": "12345678-1234-1234-1234-123456789012"
+    },
+    "portable": {
+      "artifactName": "Unified-Desktop-Messaging-Portable-${version}.${ext}",
+      "requestExecutionLevel": "user"
+    },
+    "extraResources": [
+      {
+        "from": "icons/",
+        "to": "icons/",
+        "filter": [
+          "*.png",
+          "*.ico"
+        ]
+      }
+    ]
+  },
+  "productName": "Unified Desktop Messaging",
+  "dependencies": {}
+}
