@@ -150,7 +150,7 @@ class WebviewManager {
     // Configure webview based on service type
     if (app.id.includes('gmail') || app.id.includes('outlook')) {
       // Franz-style webview configuration for email services
-      webview.setAttribute('webpreferences', 'webSecurity=false,nodeIntegration=false,contextIsolation=false');
+      webview.setAttribute('webpreferences', 'webSecurity=false,nodeIntegration=false,contextIsolation=true');
       webview.setAttribute('allowrunninginsecurecontent', 'true');
     } else {
       // Standard secure configuration for other services (WhatsApp, Instagram, Teams)
