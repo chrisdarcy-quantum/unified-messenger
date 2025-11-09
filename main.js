@@ -72,7 +72,6 @@ class UnifiedMessengerApp {
       webPreferences: {
         preload: path.join(__dirname, 'preload.js'),
         nodeIntegration: false,
-        contextIsolation: true,
         webviewTag: true,
         webSecurity: true, // Enable web security for the main window
         enableRemoteModule: false,
